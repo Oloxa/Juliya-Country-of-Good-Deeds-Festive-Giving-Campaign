@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+:root {
+  --blue-deep: #0F2A4A;
+  --sunflower: #F4B400;
+  --cream: #FFF8EC;
+  --sky-soft: #DCE9F7;
+  --coral: #C9503A;
+  --leaf: #6B8F71;
+  --ink: #1B1B1F;
+
+  --surface-card: #FFFFFF;
+  --surface-muted: #F5EEDF;
+  --border-subtle: rgba(15, 42, 74, 0.12);
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-hand: 'Caveat', cursive;
+  --font-scale: 1;
+}
+
+html {
+  font-size: calc(18px * var(--font-scale));
+  scroll-behavior: smooth;
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+body {
+  margin: 0;
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+/* Readable font accessibility mode */
+html.a11y-readable-font,
+html.a11y-readable-font body,
+html.a11y-readable-font .font-display,
+html.a11y-readable-font .font-hand {
+  font-family: 'Manrope', Arial, Helvetica, sans-serif !important;
+  letter-spacing: 0.015em;
+}
+
+/* High contrast accessibility mode */
+html.a11y-high-contrast {
+  --cream: #FFFFFF;
+  --sky-soft: #E5EFFB;
+  --surface-card: #FFFFFF;
+  --surface-muted: #F0F0F0;
+  --ink: #000000;
+  --blue-deep: #071930;
+  --coral: #9B2C1A;
+  --border-subtle: rgba(0, 0, 0, 0.55);
+}
+
+html.a11y-high-contrast body {
+  background-color: #FFFFFF;
+  color: #000000;
+}
+
+html.a11y-high-contrast .hc-border {
+  border: 2px solid #071930 !important;
+}
+
+/* Accessible focus rings */
+:focus-visible {
+  outline: 3px solid var(--sunflower);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--blue-deep);
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--blue-deep);
+  color: #FFFFFF;
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  border-radius: 0 0 0.75rem 0;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+}
+
+/* Morphing capsule mask on hover */
+.capsule-morph {
+  border-radius: 9999px;
+  transition: border-radius 450ms cubic-bezier(0.16, 1, 0.3, 1), transform 450ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.capsule-morph:hover,
+.capsule-morph:focus-within {
+  border-radius: 2.5rem 5rem 2.5rem 5rem;
+  transform: translateY(-4px);
+}
+
+/* Drifting sunflower petals & candle lights */
+@keyframes petalDrift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(10px, -12px, 0) rotate(8deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes candleFlicker {
+  0%, 100% {
+    transform: scale(1) rotate(-1deg);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.06, 1.1) rotate(1.5deg);
+    opacity: 1;
+  }
+}
+
+@keyframes scribbleDraw {
+  from {
+    stroke-dashoffset: 320;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-petal {
+  animation: petalDrift 7s ease-in-out infinite;
+}
+
+.animate-candle-flame {
+  transform-origin: center bottom;
+  animation: candleFlicker 2.4s ease-in-out infinite;
+}
+
+.scribble-path {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 0;
+  animation: scribbleDraw 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Respect reduced motion and pause-all-animations toggle */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-petal,
+  .animate-candle-flame,
+  .scribble-path,
+  .capsule-morph,
+  .reveal-section {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+html.a11y-pause-motion {
+  scroll-behavior: auto;
+}
+
+html.a11y-pause-motion *,
+html.a11y-pause-motion *::before,
+html.a11y-pause-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* Fluid editorial prose measure */
+.prose-measure {
+  max-width: 68ch;
+}
+
+/* High-contrast poster gradient band */
+.poster-gradient {
+  background: linear-gradient(135deg, #091B32 0%, #0F2A4A 48%, #7C5810 85%, #C98E00 100%);
+}
